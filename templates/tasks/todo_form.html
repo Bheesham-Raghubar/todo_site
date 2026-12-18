@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · Todo{% endblock %}
+
+{% block content %}
+  <h1>{{ heading }}</h1>
+
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="field{% if form.title.errors %} has-error{% endif %}">
+      <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <p class="error">{{ form.title.errors.0 }}</p>
+      {% else %}
+        <p class="help">{{ form.title.help_text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field{% if form.description.errors %} has-error{% endif %}">
+      <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+      {{ form.description }}
+      {% if form.description.errors %}
+        <p class="error">{{ form.description.errors.0 }}</p>
+      {% else %}
+        <p class="help">{{ form.description.help_text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="field checkbox{% if form.completed.errors %} has-error{% endif %}">
+      {{ form.completed }}
+      <label for="{{ form.completed.id_for_label }}">{{ form.completed.label }}</label>
+      {% if form.completed.errors %}<p class="error">{{ form.completed.errors.0 }}</p>{% endif %}
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="button primary">Save</button>
+      {% if todo %}
+        <a class="button" href="{% url 'tasks:detail' todo.pk %}">Cancel</a>
+      {% else %}
+        <a class="button" href="{% url 'tasks:list' %}">Cancel</a>
+      {% endif %}
+    </div>
+  </form>
+{% endblock %}

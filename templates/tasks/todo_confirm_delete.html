@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete task · Todo{% endblock %}
+
+{% block content %}
+  <h1>Delete this task?</h1>
+
+  <div class="confirm">
+    <p>You are about to delete <strong>{{ todo.title }}</strong>. This cannot be undone.</p>
+    {% if todo.description %}<p class="muted">{{ todo.description|truncatechars:200 }}</p>{% endif %}
+
+    <form method="post" class="actions">
+      {% csrf_token %}
+      <button type="submit" class="button danger">Delete</button>
+      <a class="button" href="{% url 'tasks:detail' todo.pk %}">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

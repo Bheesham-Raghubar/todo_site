@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ todo.title }} · Todo{% endblock %}
+
+{% block content %}
+  <p class="crumb"><a href="{% url 'tasks:list' %}">&larr; All tasks</a></p>
+
+  <article class="detail">
+    <h1>{{ todo.title }}</h1>
+    <p class="status {% if todo.completed %}done{% else %}open{% endif %}">
+      {% if todo.completed %}Completed{% else %}Not completed{% endif %}
+    </p>
+
+    {% if todo.description %}
+      <p class="description">{{ todo.description|linebreaksbr }}</p>
+    {% else %}
+      <p class="description muted">No description.</p>
+    {% endif %}
+
+    <p class="meta">Added {{ todo.created_at|date:"j M Y, H:i" }}</p>
+
+    <div class="actions">
+      <a class="button primary" href="{% url 'tasks:update' todo.pk %}">Edit</a>
+      <form method="post" action="{% url 'tasks:toggle' todo.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="detail">
+        <button type="submit" class="button">{% if todo.completed %}Mark not complete{% else %}Mark complete{% endif %}</button>
+      </form>
+      <a class="button danger" href="{% url 'tasks:delete' todo.pk %}">Delete</a>
+    </div>
+  </article>
+{% endblock %}

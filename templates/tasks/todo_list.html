@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}All tasks · Todo{% endblock %}
+
+{% block content %}
+  <h1>All tasks</h1>
+
+  {% if todos %}
+    <ul class="task-list">
+      {% for todo in todos %}
+        <li class="task{% if todo.completed %} done{% endif %}">
+          <form method="post" action="{% url 'tasks:toggle' todo.pk %}" class="toggle">
+            {% csrf_token %}
+            <button type="submit" class="check" aria-label="{% if todo.completed %}Mark {{ todo.title }} as not complete{% else %}Mark {{ todo.title }} as complete{% endif %}" title="{% if todo.completed %}Mark as not complete{% else %}Mark as complete{% endif %}">
+              {% if todo.completed %}&#10003;{% endif %}
+            </button>
+          </form>
+          <div class="task-body">
+            <a class="task-title" href="{% url 'tasks:detail' todo.pk %}">{{ todo.title }}</a>
+            <span class="meta">{% if todo.completed %}Completed{% else %}Open{% endif %} · added {{ todo.created_at|date:"j M Y" }}</span>
+          </div>
+          <div class="task-actions">
+            <a href="{% url 'tasks:update' todo.pk %}">Edit</a>
+            <a class="danger-link" href="{% url 'tasks:delete' todo.pk %}">Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      <p>There are no tasks yet.</p>
+      <a class="button primary" href="{% url 'tasks:create' %}">Add your first task</a>
+    </div>
+  {% endif %}
+{% endblock %}
